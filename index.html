@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>时钟</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 300%;
+        }
+    </style>
+    <script>
+        function updateTime() {
+            const date = new Date().toLocaleDateString();
+            const time = new Date().toLocaleTimeString();
+            document.getElementById("time").textContent = `${date} ${time}`;
+        }
+        window.onload = function() {
+            updateTime();
+            setInterval(updateTime, 100);
+        }
+    </script>
+</head>
+<body>
+    <h1 id="time">刷新时间中...</h1>
+</body>
+</html>
